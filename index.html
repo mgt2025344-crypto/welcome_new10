@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       EDITABLE: Browser Tab Title
+       ============================================================ -->
+  <title>Welcome Ceremony — Rajarata University of Sri Lanka</title>
+
+  <style>
+    /* ============================================================
+       EDITABLE: Color Palette
+       Adjust these colors if you want to customize the theme.
+       ============================================================ */
+    :root {
+      --lavender: #B9B0D8;
+      --peach: #F0B99D;
+      --sky-blue: #A7CFE5;
+      --cream: #FFF4E4;
+      --deep-plum: #51446D;
+
+      /* Supporting light/shadow shades */
+      --plum-soft: #6C5E8A;
+      --plum-dark: #3B3052;
+      --lavender-light: #DCD5EE;
+      --peach-light: #F8D5C2;
+      --sky-light: #D5EBF6;
+      --cream-bright: #FFFBF4;
+      --gold-warm: #E7C892;
+
+      /* Classic serif + modern sans font stacks (no external frameworks) */
+      --font-serif: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+      --font-sans: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      color: var(--deep-plum);
+      background-color: var(--sky-blue);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* Subtle illustrated paper grain overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.036;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* Shared Dreamy Sky Backdrop */
+    .sky-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 48% at 76% 18%, rgba(255, 244, 228, 0.88) 0%, rgba(240, 185, 157, 0.36) 38%, transparent 72%),
+        radial-gradient(ellipse 80% 45% at 22% 30%, rgba(185, 176, 216, 0.42) 0%, transparent 65%),
+        linear-gradient(180deg, #8ABCE0 0%, var(--sky-blue) 26%, var(--lavender) 56%, var(--peach) 82%, var(--cream) 100%);
+    }
+
+    /* Soft atmospheric sun glow */
+    .sun-orb {
+      position: absolute;
+      top: clamp(22px, 5vh, 58px);
+      right: clamp(24px, 12vw, 150px);
+      width: clamp(120px, 18vw, 240px);
+      height: clamp(120px, 18vw, 240px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFBF2 0%, rgba(255, 244, 228, 0.72) 32%, rgba(240, 185, 157, 0.25) 58%, transparent 76%);
+      filter: blur(4px);
+      animation: sunBreath 8s ease-in-out infinite;
+    }
+
+    @keyframes sunBreath {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* Distant Layered Mountains */
+    .mountains-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: clamp(120px, 24vh, 250px);
+      z-index: 2;
+    }
+
+    /* Layered Parallax Clouds */
+    .clouds-parallax {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      will-change: transform;
+      animation: driftCloud var(--dur, 80s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      filter: drop-shadow(0 12px 24px rgba(81, 68, 109, 0.08));
+    }
+
+    .c-back-1 { top: 10%; width: clamp(180px, 24vw, 330px); opacity: 0.56; --dur: 118s; --delay: -18s; }
+    .c-back-2 { top: 28%; width: clamp(220px, 28vw, 390px); opacity: 0.48; --dur: 132s; --delay: -65s; }
+    .c-mid-1  { top: 18%; width: clamp(150px, 19vw, 270px); opacity: 0.78; --dur: 84s; --delay: -32s; }
+    .c-mid-2  { top: 54%; width: clamp(210px, 27vw, 370px); opacity: 0.72; --dur: 92s; --delay: -50s; }
+    .c-front-1 { bottom: 10%; width: clamp(240px, 32vw, 450px); opacity: 0.90; --dur: 62s; --delay: -14s; }
+    .c-front-2 { bottom: 2%; width: clamp(270px, 34vw, 490px); opacity: 0.86; --dur: 70s; --delay: -41s; }
+
+    @keyframes driftCloud {
+      from { transform: translateX(-28vw); }
+      to { transform: translateX(122vw); }
+    }
+
+    /* Atmospheric Floating Light Particles */
+    .particles-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 250, 238, 0.95) 0%, rgba(240, 185, 157, 0.4) 55%, transparent 100%);
+      opacity: 0;
+      animation: particleDrift var(--dur, 10s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes particleDrift {
+      0% { transform: translate(0, 16px) scale(0.6); opacity: 0; }
+      25% { opacity: var(--peak, 0.65); }
+      75% { opacity: var(--peak, 0.5); }
+      100% { transform: translate(var(--dx, 20px), -48px) scale(1.15); opacity: 0; }
+    }
+
+    /* Cloud Curtain Transition (clouds separate left & right!) */
+    .cloud-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .cloud-curtain.visible {
+      opacity: 1;
+    }
+
+    .curtain-bank {
+      position: absolute;
+      top: -8%;
+      bottom: -8%;
+      width: 66%;
+      transition: transform 1.1s cubic-bezier(0.65, 0, 0.25, 1);
+      will-change: transform;
+    }
+
+    .curtain-left {
+      left: -8%;
+      transform: translateX(-105%);
+      background:
+        radial-gradient(circle at 82% 24%, #FFFBF4 0%, #FFF4E4 40%, rgba(240, 185, 157, 0.92) 72%, transparent 98%),
+        radial-gradient(circle at 74% 62%, #FFFBF4 0%, #DCD5EE 46%, rgba(185, 176, 216, 0.95) 78%, transparent 100%),
+        linear-gradient(90deg, #FFF4E4 0%, #DCD5EE 70%, transparent 100%);
+    }
+
+    .curtain-right {
+      right: -8%;
+      transform: translateX(105%);
+      background:
+        radial-gradient(circle at 18% 30%, #FFFBF4 0%, #FFF4E4 40%, rgba(167, 207, 229, 0.92) 72%, transparent 98%),
+        radial-gradient(circle at 26% 70%, #FFFBF4 0%, #F8D5C2 46%, rgba(240, 185, 157, 0.94) 78%, transparent 100%),
+        linear-gradient(270deg, #FFF4E4 0%, #D5EBF6 70%, transparent 100%);
+    }
+
+    .cloud-curtain.closed .curtain-left,
+    .cloud-curtain.closed .curtain-right {
+      transform: translateX(0%);
+    }
+
+    /* Two-Page Architecture */
+    .page {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .page.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* ============================================================
+       PAGE 1: WELCOME PAGE
+       ============================================================ */
+    #page-welcome {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 4vh, 44px) 20px clamp(28px, 5vh, 48px);
+      overflow: hidden;
+    }
+
+    /* Curved Flight Trail Behind the Balloon */
+    .flight-trail-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .flight-trail-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .balloon-trail {
+      fill: none;
+      stroke: rgba(255, 244, 228, 0.85);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 6 10;
+    }
+
+    .balloon-trail-shadow {
+      fill: none;
+      stroke: rgba(81, 68, 109, 0.25);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-dasharray: 6 10;
+    }
+
+    .welcome-layout {
+      position: relative;
+      z-index: 12;
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: minmax(260px, 390px) minmax(260px, 1fr);
+      align-items: center;
+      gap: clamp(16px, 4vw, 54px);
+    }
+
+    /* Hot Air Balloon Visual Container */
+    .balloon-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: clamp(290px, 48vh, 440px);
+    }
+
+    /* Initial rise into the sky animation */
+    .balloon-riser {
+      width: clamp(210px, 30vw, 310px);
+      transform: translateY(150px) scale(0.92);
+      opacity: 0;
+      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+      will-change: transform, opacity;
+    }
+
+    .balloon-stage.risen .balloon-riser {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Balloon lifts upward through the clouds on click */
+    .balloon-stage.ascending .balloon-riser {
+      transform: translateY(-115vh) scale(1.18);
+      opacity: 0.9;
+      transition: transform 1.45s cubic-bezier(0.55, 0.03, 0.28, 1), opacity 1.2s ease 0.25s;
+    }
+
+    /* Gentle hovering bob */
+    .balloon-float {
+      animation: balloonBob 5.8s ease-in-out infinite;
+    }
+
+    @keyframes balloonBob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-14px) rotate(1.2deg); }
+    }
+
+    /* Hanging basket gentle pendulum swing */
+    .basket-swing {
+      transform-origin: 120px 218px;
+      animation: basketSway 4.8s ease-in-out infinite;
+    }
+
+    @keyframes basketSway {
+      0%, 100% { transform: rotate(-2.4deg); }
+      50% { transform: rotate(2.4deg); }
+    }
+
+    /* Burner flame gentle flicker */
+    .burner-glow {
+      transform-origin: 120px 220px;
+      animation: flameFlicker 1.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes flameFlicker {
+      0% { opacity: 0.68; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Welcome Text Beside the Balloon */
+    .welcome-copy {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: opacity 0.55s ease, transform 0.6s ease;
+    }
+
+    .welcome-copy.fade-out {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .w-university {
+      font-size: clamp(0.72rem, 1.35vw, 0.84rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--deep-plum);
+      line-height: 1.5;
+    }
+
+    .w-faculty {
+      font-size: clamp(0.68rem, 1.25vw, 0.78rem);
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--plum-soft);
+      margin-top: 3px;
+    }
+
+    .w-rule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 170px;
+      margin: 18px 0 14px;
+    }
+
+    .w-rule::before,
+    .w-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(81, 68, 109, 0.45), transparent);
+    }
+
+    .w-rule span {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: var(--cream);
+      border: 1px solid var(--deep-plum);
+    }
+
+    .w-headline {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 6.2vw, 4.4rem);
+      line-height: 1.04;
+      color: var(--deep-plum);
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 18px rgba(255, 244, 228, 0.82);
+    }
+
+    .w-headline em {
+      font-style: italic;
+      color: #6B578C;
+    }
+
+    .w-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2vw, 1.26rem);
+      color: var(--plum-soft);
+      margin: 10px 0 22px;
+      line-height: 1.5;
+      max-width: 440px;
+    }
+
+    /* Decorative Batch Year Badge */
+    .batch-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      margin-bottom: 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 244, 228, 0.88) 0%, rgba(248, 213, 194, 0.65) 100%);
+      border: 1px solid rgba(81, 68, 109, 0.24);
+      box-shadow: 0 10px 26px rgba(81, 68, 109, 0.12);
+      backdrop-filter: blur(6px);
+    }
+
+    .batch-emblem-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--peach);
+      border: 1px solid var(--deep-plum);
+    }
+
+    .batch-emblem-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--deep-plum);
+    }
+
+    /* Primary Invitation Button */
+    .btn-open-sky {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 244, 228, 0.82);
+      background: linear-gradient(135deg, var(--deep-plum) 0%, #6A598B 100%);
+      color: var(--cream-bright);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 14px 32px rgba(81, 68, 109, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-open-sky:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 20px 38px rgba(81, 68, 109, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-open-sky:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    /* ============================================================
+       PAGE 2: INVITATION DETAILS PAGE
+       ============================================================ */
+    #page-details {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(28px, 5vh, 56px) clamp(14px, 3vw, 28px) clamp(40px, 6vh, 64px);
+    }
+
+    .details-stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Subtle floating miniature balloons decorating the invitation card */
+    .deco-balloon {
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+      transition: opacity 0.9s ease 0.45s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+    }
+
+    .deco-balloon-left {
+      top: 18px;
+      left: -34px;
+      width: clamp(54px, 8vw, 76px);
+      transform: translateY(28px);
+    }
+
+    .deco-balloon-right {
+      bottom: 72px;
+      right: -30px;
+      width: clamp(46px, 7vw, 64px);
+      transform: translateY(34px);
+    }
+
+    #page-details.revealed .deco-balloon {
+      opacity: 0.94;
+      transform: translateY(0);
+    }
+
+    .deco-bob-1 { animation: balloonBob 6.4s ease-in-out infinite; }
+    .deco-bob-2 { animation: balloonBob 5.4s ease-in-out infinite reverse; }
+
+    /* Sky-Themed Editorial Invitation Card */
+    .invitation-card {
+      position: relative;
+      width: 100%;
+      background:
+        radial-gradient(ellipse 85% 42% at 50% 0%, rgba(167, 207, 229, 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 75% 42% at 15% 95%, rgba(240, 185, 157, 0.24) 0%, transparent 70%),
+        radial-gradient(ellipse 75% 42% at 88% 85%, rgba(185, 176, 216, 0.25) 0%, transparent 70%),
+        var(--cream-bright);
+      border-radius: 18px;
+      padding: clamp(12px, 2.5vw, 20px);
+      box-shadow:
+        0 32px 68px rgba(81, 68, 109, 0.18),
+        0 10px 24px rgba(81, 68, 109, 0.10),
+        inset 0 0 0 1px rgba(81, 68, 109, 0.10);
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #page-details.revealed .invitation-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card-inner {
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid rgba(185, 176, 216, 0.85);
+      padding: clamp(30px, 5vw, 52px) clamp(20px, 4.8vw, 48px);
+      text-align: center;
+    }
+
+    .card-inner::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(240, 185, 157, 0.65);
+      pointer-events: none;
+    }
+
+    .c-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: rgba(81, 68, 109, 0.32);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .cc-tl { top: 12px; left: 12px; border-width: 1.5px 0 0 1.5px; }
+    .cc-tr { top: 12px; right: 12px; border-width: 1.5px 1.5px 0 0; }
+    .cc-bl { bottom: 12px; left: 12px; border-width: 0 0 1.5px 1.5px; }
+    .cc-br { bottom: 12px; right: 12px; border-width: 0 1.5px 1.5px 0; }
+
+    .card-crest {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(167, 207, 229, 0.4), rgba(185, 176, 216, 0.45));
+      border: 1px solid rgba(81, 68, 109, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--deep-plum);
+    }
+
+    .card-university {
+      font-size: clamp(0.74rem, 1.45vw, 0.84rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--deep-plum);
+      line-height: 1.5;
+    }
+
+    .card-faculty {
+      font-size: clamp(0.7rem, 1.35vw, 0.8rem);
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--plum-soft);
+      margin-top: 3px;
+    }
+
+    .card-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: min(210px, 65%);
+      margin: 18px auto 16px;
+    }
+
+    .card-divider::before,
+    .card-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(81, 68, 109, 0.3), transparent);
+    }
+
+    .card-divider span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--peach);
+      border: 1px solid var(--deep-plum);
+    }
+
+    .card-lead {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.92rem, 1.7vw, 1.04rem);
+      color: var(--plum-soft);
+      margin-bottom: 6px;
+    }
+
+    .card-event {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5.2vw, 3.1rem);
+      font-weight: 400;
+      color: var(--deep-plum);
+      line-height: 1.08;
+    }
+
+    .card-batch-pill {
+      display: inline-block;
+      margin: 14px auto 24px;
+      padding: 7px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(185, 176, 216, 0.42), rgba(240, 185, 157, 0.42));
+      border: 1px solid rgba(81, 68, 109, 0.18);
+      font-family: var(--font-serif);
+      font-size: clamp(0.98rem, 1.9vw, 1.15rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--deep-plum);
+    }
+
+    /* Distinct Framed Section for the Event Date */
+    .date-frame-box {
+      position: relative;
+      max-width: 480px;
+      margin: 0 auto 22px;
+      padding: 20px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255, 244, 228, 0.92) 0%, rgba(220, 213, 238, 0.35) 100%);
+      border: 1.5px solid rgba(81, 68, 109, 0.24);
+      box-shadow: inset 0 0 0 4px var(--cream-bright), inset 0 0 0 5px rgba(240, 185, 157, 0.65);
+    }
+
+    .date-frame-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--plum-soft);
+      margin-bottom: 6px;
+    }
+
+    .date-frame-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.32rem, 3vw, 1.82rem);
+      font-weight: 600;
+      color: var(--deep-plum);
+      line-height: 1.25;
+    }
+
+    /* Time & Venue Editorial Grid */
+    .sub-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 500px;
+      margin: 0 auto 24px;
+      text-align: center;
+    }
+
+    .sub-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(185, 176, 216, 0.55);
+    }
+
+    .sub-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--plum-soft);
+      margin-bottom: 4px;
+    }
+
+    .sub-value {
+      font-family: var(--font-serif);
+      font-size: clamp(0.96rem, 1.8vw, 1.08rem);
+      font-weight: 600;
+      color: var(--deep-plum);
+      line-height: 1.38;
+    }
+
+    /* Organizer Footer */
+    .card-footer {
+      padding-top: 18px;
+      border-top: 1px solid rgba(81, 68, 109, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .org-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--plum-soft);
+    }
+
+    .org-value {
+      font-family: var(--font-serif);
+      font-size: clamp(0.88rem, 1.65vw, 0.98rem);
+      color: var(--deep-plum);
+      line-height: 1.48;
+      max-width: 440px;
+    }
+
+    /* Back Button */
+    .btn-back {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(81, 68, 109, 0.26);
+      background: rgba(255, 251, 244, 0.88);
+      color: var(--deep-plum);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(81, 68, 109, 0.12);
+      transition: transform 0.22s ease, background 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-back:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive Layout */
+    @media (max-width: 820px) {
+      .welcome-layout {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 8px;
+      }
+      .balloon-stage {
+        min-height: 280px;
+      }
+      .balloon-riser {
+        width: clamp(190px, 50vw, 250px);
+      }
+      .welcome-copy {
+        align-items: center;
+        text-align: center;
+      }
+      .w-rule::before,
+      .w-rule::after {
+        background: linear-gradient(90deg, transparent, rgba(81, 68, 109, 0.45), transparent);
+      }
+      .deco-balloon-left { left: -8px; top: -18px; width: 48px; }
+      .deco-balloon-right { right: -6px; bottom: 58px; width: 42px; }
+    }
+
+    @media (max-width: 560px) {
+      .sub-details {
+        grid-template-columns: 1fr;
+      }
+      .card-inner {
+        padding: 26px 16px 28px;
+      }
+      .btn-open-sky {
+        padding: 13px 28px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cloud, .sun-orb, .particle, .balloon-float, .basket-swing, .burner-glow, .deco-bob-1, .deco-bob-2 {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable SVG Definitions (Clouds & Illustrated 3D Hot Air Balloon) -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true">
+    <defs>
+      <!-- Cloud Gradient -->
+      <linearGradient id="cloudSoftGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFBF4" />
+        <stop offset="58%" stop-color="#FFF4E4" />
+        <stop offset="100%" stop-color="#E4DCEC" />
+      </linearGradient>
+
+      <!-- Hot Air Balloon 3D Lighting Gradients -->
+      <radialGradient id="balloonSunRim" cx="32%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#FFFBF4" stop-opacity="0.72" />
+        <stop offset="48%" stop-color="#FFF4E4" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#51446D" stop-opacity="0.34" />
+      </radialGradient>
+
+      <linearGradient id="goreLavender" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#CFC7E6" />
+        <stop offset="55%" stop-color="#B9B0D8" />
+        <stop offset="100%" stop-color="#8A7DAE" />
+      </linearGradient>
+
+      <linearGradient id="gorePeach" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F7CEB8" />
+        <stop offset="55%" stop-color="#F0B99D" />
+        <stop offset="100%" stop-color="#C98A71" />
+      </linearGradient>
+
+      <linearGradient id="goreSky" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#C7E3F2" />
+        <stop offset="55%" stop-color="#A7CFE5" />
+        <stop offset="100%" stop-color="#76A7C6" />
+      </linearGradient>
+
+      <linearGradient id="goreCream" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFBF4" />
+        <stop offset="60%" stop-color="#FFF4E4" />
+        <stop offset="100%" stop-color="#DFCCB4" />
+      </linearGradient>
+
+      <linearGradient id="basketWicker" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#7E614E" />
+        <stop offset="35%" stop-color="#B08968" />
+        <stop offset="100%" stop-color="#614A3B" />
+      </linearGradient>
+
+      <radialGradient id="burnerRadial" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF7D4" />
+        <stop offset="55%" stop-color="#F0B99D" stop-opacity="0.7" />
+        <stop offset="100%" stop-color="#F0B99D" stop-opacity="0" />
+      </radialGradient>
+
+      <!-- Reusable Sculpted Cloud -->
+      <g id="cloud-shape">
+        <path d="M22,66 C9,66 0,57 0,45 C0,34 8,25 18,24 C22,11 33,2 47,2 C60,2 70,10 74,20 C78,17 83,15 89,15 C101,15 111,24 113,35 C122,36 129,44 129,53 C129,61 121,66 111,66 Z" fill="url(#cloudSoftGrad)" />
+      </g>
+
+      <!-- Balloon Outer Silhouette Clip Path -->
+      <clipPath id="balloon-clip">
+        <path d="M120,18 C62,18 26,64 28,116 C30,154 58,184 94,206 L146,206 C182,184 210,154 212,116 C214,64 178,18 120,18 Z" />
+      </clipPath>
+
+      <!-- Complete Illustrated 3D Hot Air Balloon -->
+      <g id="hot-air-balloon-art">
+        <!-- Balloon Envelope Pattern Gores -->
+        <g clip-path="url(#balloon-clip)">
+          <!-- Base outer shape -->
+          <rect x="20" y="10" width="200" height="205" fill="url(#goreLavender)" />
+          <!-- Far left peach gore -->
+          <path d="M120,14 C72,14 48,65 50,116 C52,155 76,186 102,208 L78,208 C42,186 24,154 22,116 C20,64 56,14 120,14 Z" fill="url(#gorePeach)" />
+          <!-- Center-left sky blue gore -->
+          <path d="M120,14 C94,14 78,65 78,116 C78,155 92,186 108,208 L92,208 C68,186 48,154 48,116 C48,64 78,14 120,14 Z" fill="url(#goreSky)" />
+          <!-- Center cream gore -->
+          <path d="M120,14 C104,14 96,65 96,116 C96,155 104,186 112,208 L128,208 C136,186 144,155 144,116 C144,65 136,14 120,14 Z" fill="url(#goreCream)" />
+          <!-- Center-right lavender gore -->
+          <path d="M120,14 C136,14 144,65 144,116 C144,155 136,186 128,208 L148,208 C164,186 174,155 174,116 C174,65 152,14 120,14 Z" fill="url(#goreLavender)" />
+          <!-- Far right sky blue gore -->
+          <path d="M120,14 C156,14 176,65 176,116 C176,155 160,186 142,208 L166,208 C194,186 212,154 212,116 C212,64 176,14 120,14 Z" fill="url(#goreSky)" />
+
+          <!-- Decorative plum & cream chevron fabric band -->
+          <path d="M20,104 Q120,124 220,104 L220,124 Q120,144 20,124 Z" fill="#51446D" opacity="0.88" />
+          <path d="M24,110 L42,120 L60,111 L78,123 L96,113 L114,125 L132,113 L150,123 L168,111 L186,120 L204,110 L216,116" fill="none" stroke="#FFF4E4" stroke-width="2.4" stroke-linejoin="round" opacity="0.92" />
+          <!-- Subtle upper gold trim arc -->
+          <path d="M20,74 Q120,92 220,74" fill="none" stroke="#E7C892" stroke-width="2.2" opacity="0.85" />
+          <!-- Subtle scalloped bunting below band -->
+          <path d="M26,128 Q45,142 64,132 Q84,146 104,135 Q120,148 136,135 Q156,146 176,132 Q195,142 214,128" fill="none" stroke="#F0B99D" stroke-width="2.6" />
+
+          <!-- Realistic 3D Spherical Light & Shadow Overlay -->
+          <rect x="20" y="10" width="200" height="205" fill="url(#balloonSunRim)" />
+        </g>
+
+        <!-- Fine crisp seam lines over the clipped balloon -->
+        <path d="M120,18 C62,18 26,64 28,116 C30,154 58,184 94,206 L146,206 C182,184 210,154 212,116 C214,64 178,18 120,18 Z" fill="none" stroke="rgba(81,68,109,0.22)" stroke-width="1.2" />
+
+        <!-- Balloon Mouth Rim -->
+        <ellipse cx="120" cy="206" rx="26" ry="5.5" fill="#51446D" />
+        <ellipse cx="120" cy="206" rx="22" ry="3.5" fill="#3B3052" />
+
+        <!-- Warm Burner Flame Glow -->
+        <ellipse class="burner-glow" cx="120" cy="212" rx="14" ry="12" fill="url(#burnerRadial)" />
+
+        <!-- Gently Swinging Rigging Ropes & Wicker Basket -->
+        <g class="basket-swing">
+          <!-- Ropes -->
+          <line x1="100" y1="208" x2="106" y2="236" stroke="#51446D" stroke-width="1.4" />
+          <line x1="140" y1="208" x2="134" y2="236" stroke="#51446D" stroke-width="1.4" />
+          <line x1="112" y1="209" x2="114" y2="236" stroke="#51446D" stroke-width="1" opacity="0.7" />
+          <line x1="128" y1="209" x2="126" y2="236" stroke="#51446D" stroke-width="1" opacity="0.7" />
+          <!-- Small decorative flag on basket -->
+          <rect x="103" y="236" width="34" height="24" rx="4" fill="url(#basketWicker)" stroke="#4B382D" stroke-width="1.2" />
+          <!-- Wicker horizontal weave lines -->
+          <line x1="104" y1="242" x2="136" y2="242" stroke="#5E4637" stroke-width="1" />
+          <line x1="104" y1="248" x2="136" y2="248" stroke="#5E4637" stroke-width="1" />
+          <line x1="104" y1="254" x2="136" y2="254" stroke="#5E4637" stroke-width="1" />
+          <!-- Basket top padded rim -->
+          <rect x="101" y="234" width="38" height="4.5" rx="2" fill="#51446D" />
+          <!-- Mini pastel bunting drape across basket -->
+          <path d="M104,239 Q120,247 136,239" fill="none" stroke="#FFF4E4" stroke-width="1.8" />
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Paper Grain Texture -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Shared Dreamy Sky Environment -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sun-orb"></div>
+
+    <!-- Layered Parallax Clouds -->
+    <div class="clouds-parallax">
+      <svg class="cloud c-back-1" viewBox="0 0 130 68"><use href="#cloud-shape" /></svg>
+      <svg class="cloud c-back-2" viewBox="0 0 130 68"><use href="#cloud-shape" /></svg>
+      <svg class="cloud c-mid-1" viewBox="0 0 130 68"><use href="#cloud-shape" /></svg>
+      <svg class="cloud c-mid-2" viewBox="0 0 130 68"><use href="#cloud-shape" /></svg>
+      <svg class="cloud c-front-1" viewBox="0 0 130 68"><use href="#cloud-shape" /></svg>
+      <svg class="cloud c-front-2" viewBox="0 0 130 68"><use href="#cloud-shape" /></svg>
+    </div>
+
+    <!-- Floating Atmospheric Particles -->
+    <div class="particles-layer" id="particles-layer"></div>
+
+    <!-- Distant Layered Mountains Silhouette -->
+    <svg class="mountains-layer" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path d="M0,165 L190,98 L360,148 L560,82 L760,140 L980,76 L1190,136 L1360,92 L1440,128 L1440,240 L0,240 Z" fill="rgba(81, 68, 109, 0.20)" />
+      <path d="M0,185 Q240,122 480,170 T960,152 T1440,168 L1440,240 L0,240 Z" fill="rgba(185, 176, 216, 0.45)" />
+      <path d="M0,206 Q340,168 720,194 T1440,186 L1440,240 L0,240 Z" fill="rgba(255, 244, 228, 0.85)" />
+    </svg>
+  </div>
+
+  <!-- Separating Cloud Curtain Transition -->
+  <div class="cloud-curtain" id="cloud-curtain" aria-hidden="true">
+    <div class="curtain-bank curtain-left"></div>
+    <div class="curtain-bank curtain-right"></div>
+  </div>
+
+  <!-- ============================================================
+       PAGE 1: WELCOME PAGE
+       ============================================================ -->
+  <main id="page-welcome" class="page active" aria-label="Welcome Page">
+    <!-- Progressive Curved Flight Trail Behind Balloon -->
+    <div class="flight-trail-wrap" aria-hidden="true">
+      <svg class="flight-trail-svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+        <path id="trail-shadow" class="balloon-trail-shadow" d="M 140,760 C 190,620 265,560 320,470 C 370,390 365,330 355,270" />
+        <path id="trail-line" class="balloon-trail" d="M 140,760 C 190,620 265,560 320,470 C 370,390 365,330 355,270" />
+      </svg>
+    </div>
+
+    <div class="welcome-layout">
+      <!-- Illustrated 3D Hot Air Balloon -->
+      <div class="balloon-stage" id="balloon-stage">
+        <div class="balloon-riser">
+          <div class="balloon-float">
+            <svg viewBox="0 0 240 278" width="100%" height="auto" aria-label="Illustrated Hot Air Balloon">
+              <use href="#hot-air-balloon-art" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Welcome Heading & Batch Composition -->
+      <section class="welcome-copy" id="welcome-copy">
+        <!-- EDITABLE: University Name -->
+        <p class="w-university">Rajarata University of Sri Lanka</p>
+        <!-- EDITABLE: Faculty Name -->
+        <p class="w-faculty">Faculty of Management Studies</p>
+
+        <div class="w-rule" aria-hidden="true"><span></span></div>
+
+        <!-- EDITABLE: Main Welcome Headline -->
+        <h1 class="w-headline">Rise Into New <em>Horizons</em></h1>
+
+        <!-- EDITABLE: Welcome Subtitle -->
+        <p class="w-subtitle">You are warmly invited to begin an unforgettable university journey at our Welcome Ceremony.</p>
+
+        <!-- Decorative Batch Year Visual Element -->
+        <div class="batch-emblem">
+          <span class="batch-emblem-dot" aria-hidden="true"></span>
+          <!-- EDITABLE: Batch Year -->
+          <span class="batch-emblem-text">2025/2026 Batch</span>
+          <span class="batch-emblem-dot" aria-hidden="true"></span>
+        </div>
+
+        <!-- Invitation CTA Button -->
+        <!-- EDITABLE: Button Text -->
+        <button type="button" class="btn-open-sky" id="btn-view-invitation">
+          <span>View Invitation</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <polyline points="5 12 12 5 19 12" />
+          </svg>
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       PAGE 2: INVITATION DETAILS PAGE
+       ============================================================ -->
+  <main id="page-details" class="page" aria-label="Invitation Details Page">
+    <div class="details-stage">
+      <!-- Subtle Floating Miniature Balloon Illustrations -->
+      <div class="deco-balloon deco-balloon-left" aria-hidden="true">
+        <div class="deco-bob-1">
+          <svg viewBox="0 0 240 278" width="100%" height="auto"><use href="#hot-air-balloon-art" /></svg>
+        </div>
+      </div>
+      <div class="deco-balloon deco-balloon-right" aria-hidden="true">
+        <div class="deco-bob-2">
+          <svg viewBox="0 0 240 278" width="100%" height="auto"><use href="#hot-air-balloon-art" /></svg>
+        </div>
+      </div>
+
+      <!-- Sky-Themed Editorial Invitation Card -->
+      <article class="invitation-card">
+        <div class="card-inner">
+          <span class="c-corner cc-tl" aria-hidden="true"></span>
+          <span class="c-corner cc-tr" aria-hidden="true"></span>
+          <span class="c-corner cc-bl" aria-hidden="true"></span>
+          <span class="c-corner cc-br" aria-hidden="true"></span>
+
+          <!-- Minimal Academic Emblem -->
+          <div class="card-crest" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10L12 5 2 10l10 5 10-5z" />
+              <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+              <path d="M22 10v6" />
+            </svg>
+          </div>
+
+          <!-- EDITABLE: University Name -->
+          <p class="card-university">Rajarata University of Sri Lanka</p>
+          <!-- EDITABLE: Faculty Name -->
+          <p class="card-faculty">Faculty of Management Studies</p>
+
+          <div class="card-divider" aria-hidden="true"><span></span></div>
+
+          <!-- EDITABLE: Invitation Lead Text -->
+          <p class="card-lead">Cordially invites you to celebrate the</p>
+          <!-- EDITABLE: Event Name -->
+          <h2 class="card-event">Welcome Ceremony</h2>
+          <!-- EDITABLE: Batch Name -->
+          <div class="card-batch-pill">2025/2026 Batch</div>
+
+          <!-- Distinct Framed Section for the Event Date -->
+          <section class="date-frame-box" aria-label="Event Date">
+            <p class="date-frame-label">Date</p>
+            <!-- EDITABLE: Event Date -->
+            <p class="date-frame-value">Tuesday, 29th of December 2026</p>
+          </section>
+
+          <!-- Time & Venue -->
+          <div class="sub-details">
+            <div class="sub-box">
+              <p class="sub-label">Time</p>
+              <!-- EDITABLE: Event Time -->
+              <p class="sub-value">8.30 a.m.</p>
+            </div>
+            <div class="sub-box">
+              <p class="sub-label">Venue</p>
+              <!-- EDITABLE: Event Venue -->
+              <p class="sub-value">Main Students’ Centre, Students’ Union</p>
+            </div>
+          </div>
+
+          <!-- Organizer Footer -->
+          <footer class="card-footer">
+            <span class="org-label">Organized By</span>
+            <!-- EDITABLE: Organizer Name -->
+            <p class="org-value">Faculty of Management Studies, Rajarata University of Sri Lanka</p>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Back Button -->
+      <button type="button" class="btn-back" id="btn-back-welcome">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span>Back to Welcome</span>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const pageWelcome = document.getElementById('page-welcome');
+      const pageDetails = document.getElementById('page-details');
+      const balloonStage = document.getElementById('balloon-stage');
+      const welcomeCopy = document.getElementById('welcome-copy');
+      const btnView = document.getElementById('btn-view-invitation');
+      const btnBack = document.getElementById('btn-back-welcome');
+      const cloudCurtain = document.getElementById('cloud-curtain');
+      const particlesLayer = document.getElementById('particles-layer');
+      const trailLine = document.getElementById('trail-line');
+      const trailShadow = document.getElementById('trail-shadow');
+
+      let isTransitioning = false;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- Atmospheric Floating Particles ---------- */
+      function createParticles() {
+        const count = window.innerWidth < 600 ? 18 : 30;
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('span');
+          p.className = 'particle';
+          const size = (Math.random() * 5.5 + 2.5).toFixed(1);
+          p.style.width = size + 'px';
+          p.style.height = size + 'px';
+          p.style.left = (Math.random() * 100).toFixed(2) + '%';
+          p.style.top = (Math.random() * 90 + 5).toFixed(2) + '%';
+          p.style.setProperty('--dur', (Math.random() * 8 + 8).toFixed(1) + 's');
+          p.style.setProperty('--delay', (Math.random() * 9).toFixed(1) + 's');
+          p.style.setProperty('--dx', ((Math.random() - 0.5) * 38).toFixed(0) + 'px');
+          p.style.setProperty('--peak', (Math.random() * 0.45 + 0.3).toFixed(2));
+          frag.appendChild(p);
+        }
+        particlesLayer.innerHTML = '';
+        particlesLayer.appendChild(frag);
+      }
+
+      /* ---------- Animate Curved Flight Trail Behind Balloon ---------- */
+      function animateTrail() {
+        const len = trailLine.getTotalLength();
+        if (reducedMotion) {
+          trailLine.style.strokeDashoffset = '0';
+          trailShadow.style.strokeDashoffset = '0';
+          return;
+        }
+
+        // Reveal the curved dotted trail using an SVG mask so dashes never slide
+        const svg = trailLine.closest('svg');
+        let defs = svg.querySelector('defs');
+        if (!defs) {
+          defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+          svg.insertBefore(defs, svg.firstChild);
+        }
+
+        let maskPath = document.getElementById('balloon-trail-mask-path');
+        if (!maskPath) {
+          const mask = document.createElementNS('http://www.w3.org/2000/svg', 'mask');
+          mask.setAttribute('id', 'balloon-trail-mask');
+          mask.setAttribute('maskUnits', 'userSpaceOnUse');
+          mask.setAttribute('x', '0');
+          mask.setAttribute('y', '0');
+          mask.setAttribute('width', '1200');
+          mask.setAttribute('height', '760');
+
+          maskPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          maskPath.setAttribute('id', 'balloon-trail-mask-path');
+          maskPath.setAttribute('d', trailLine.getAttribute('d'));
+          maskPath.setAttribute('fill', 'none');
+          maskPath.setAttribute('stroke', '#FFFFFF');
+          maskPath.setAttribute('stroke-width', '16');
+          maskPath.setAttribute('stroke-linecap', 'round');
+
+          mask.appendChild(maskPath);
+          defs.appendChild(mask);
+
+          trailLine.setAttribute('mask', 'url(#balloon-trail-mask)');
+          trailShadow.setAttribute('mask', 'url(#balloon-trail-mask)');
+        }
+
+        maskPath.style.strokeDasharray = `${len} ${len}`;
+        maskPath.style.strokeDashoffset = `${len}`;
+
+        const duration = 2200;
+        const start = performance.now();
+        function frame(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 2.4);
+          maskPath.style.strokeDashoffset = `${len * (1 - eased)}`;
+          if (t < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      /* ---------- Play Balloon Entrance Rise ---------- */
+      function playWelcomeRise() {
+        balloonStage.classList.remove('risen', 'ascending');
+        welcomeCopy.classList.remove('fade-out');
+        void balloonStage.offsetWidth;
+        requestAnimationFrame(() => {
+          balloonStage.classList.add('risen');
+          animateTrail();
+        });
+      }
+
+      /* ---------- Balloon Ascends + Clouds Separate Transition ---------- */
+      function goToDetails() {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        if (reducedMotion) {
+          pageWelcome.classList.remove('active');
+          pageDetails.classList.add('active', 'revealed');
+          isTransitioning = false;
+          return;
+        }
+
+        // Step 1: Balloon rises upward through the sky & copy gently fades
+        welcomeCopy.classList.add('fade-out');
+        balloonStage.classList.add('ascending');
+
+        // Step 2: Clouds gather across screen
+        setTimeout(() => {
+          cloudCurtain.classList.add('visible', 'closed');
+        }, 420);
+
+        // Step 3: Swap pages underneath closed clouds
+        setTimeout(() => {
+          pageWelcome.classList.remove('active');
+          pageDetails.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          void pageDetails.offsetWidth;
+        }, 1220);
+
+        // Step 4: Clouds separate left & right to reveal the invitation card!
+        setTimeout(() => {
+          cloudCurtain.classList.remove('closed');
+          pageDetails.classList.add('revealed');
+        }, 1450);
+
+        setTimeout(() => {
+          cloudCurtain.classList.remove('visible');
+          balloonStage.classList.remove('ascending');
+          isTransitioning = false;
+        }, 2550);
+      }
+
+      /* ---------- Return to Welcome Page ---------- */
+      function goToWelcome() {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        cloudCurtain.classList.add('visible', 'closed');
+
+        setTimeout(() => {
+          pageDetails.classList.remove('revealed', 'active');
+          pageWelcome.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          cloudCurtain.classList.remove('closed');
+          playWelcomeRise();
+        }, 950);
+
+        setTimeout(() => {
+          cloudCurtain.classList.remove('visible');
+          isTransitioning = false;
+        }, 2050);
+      }
+
+      btnView.addEventListener('click', goToDetails);
+      btnBack.addEventListener('click', goToWelcome);
+
+      window.addEventListener('resize', createParticles);
+
+      /* ---------- Initialize ---------- */
+      createParticles();
+      playWelcomeRise();
+    })();
+  </script>
+</body>
+</html>
